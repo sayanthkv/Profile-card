@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <title>Document</title>
+    <style>
+        .btn {
+            background-color: rgb(232, 221, 221);
+            color: black;
+            border-radius: 30px;
+            width: 100%;
+            max-width: 150px;
+            height: auto;
+        }
+        .button {
+            width: 100%;
+            background-color: yellow;
+            height: auto;
+            cursor: pointer; /* Makes it clear the button is clickable */
+        }
+        .card {
+            width: 25rem;
+            transition: all 0.3s ease-in-out; /* Smooth transition for card expansion */
+        }
+        
+        /* Smooth height transition for JavaScript toggle */
+        .details-wrapper {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-in-out;
+        }
+        .details-box {
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            text-align: left;
+        }
+    </style>
+</head>
+<body class="d-flex justify-content-center align-items-center min-vh-100" style="background-color: rgb(149, 225, 164);">
+
+<div class="card rounded-5">
+    <div class="img p-4 text-center">
+        <img src="1000174654.jpg.jpeg" class="card-img-top rounded-3" alt="...">
+    </div>
+    <div class="card-body p-4">
+        <h5 class="card-title text-center">Sayanth KV</h5>
+        <p class="card-text text-center">Mern-Stack , Softroniics</p>
+        
+        <div class="abc d-flex gap-4">
+            <div class="follow align-content-center px-4">
+                <span><i class="fa-regular fa-user"></i> 694</span>
+            </div>
+            <a href="https://www.instagram.com/sa_.yanth" class="btn align-content-center ms-auto" type="button">Follow +</a>
+        </div>
+        
+        <br>
+        
+        <div class="button text-center p-3 rounded-3" id="moreDetailsBtn" type="button">More Details</div>
+
+        <div class="details-wrapper" id="detailsWrapper">
+            <div class="details-box mt-3 p-3 rounded-3">
+                <p class="mb-1"><strong>Qualification</strong> - BCA</p>
+                <p class="mb-1"><strong>College</strong> - Yenepoya university Bangaluru</p>
+                <p class="mb-0"><strong>Skills</strong> - HTML, CSS, Bootstrap, Tailwind, Figma, JavaScript</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+   
+    const detailsBtn = document.getElementById('moreDetailsBtn');
+    const detailsWrapper = document.getElementById('detailsWrapper');
+
+   
+    detailsBtn.addEventListener('click', function() {
+    
+        if (detailsWrapper.style.maxHeight && detailsWrapper.style.maxHeight !== '0px') {
+            detailsWrapper.style.maxHeight = '0px';
+            detailsBtn.textContent = 'More Details';
+        } else {
+            detailsWrapper.style.maxHeight = detailsWrapper.scrollHeight + 'px';
+            detailsBtn.textContent = 'Less Details';
+        }
+    });
+</script>
+
+</body>
+</html>
